@@ -1,6 +1,7 @@
 ---
 title: 'Why I Decided to Start a New Blog'
-description: 'As someone who has been involved in technology for over 20 years, I've had various websites and side-projects over that period of time. I even had a very popular blog at one point in time with over 500,000 views per month. But, I gave up on that since...'
+description: "As someone who has been involved in technology for over 20 years, I've had various websites and side-projects over that period of time. I even had a very popular blog at one point in time with over 500,000 views per month. But, I gave up on that since..."
+date: '2023-03-12'
 ---
 
 12th March 2023

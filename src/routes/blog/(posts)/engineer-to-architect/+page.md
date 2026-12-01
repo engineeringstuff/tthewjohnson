@@ -1,6 +1,7 @@
 ---
 title: 'Engineer to architect'
 description: 'While some organizations may treat architecture as an inherent ability of their engineering team, it is crucial to recognize that architecture requires specific skills and expertise.'
+date: '2023-06-16'
 ---
 
 16th June 2023

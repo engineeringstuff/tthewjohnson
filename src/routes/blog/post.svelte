@@ -1,13 +1,11 @@
 <script lang="ts">
-	export let title = '';
-	export let description = '';
+	import Seo from '#lib/Seo.svelte';
+
+	let { title = '', description = '', children } = $props();
 </script>
 
-<svelte:head>
-	<title>Matt Johnson's Blog - {title}</title>
-	<meta name="description" content="Matt Johnson's Blog - {description}" />
-</svelte:head>
+<Seo title={`Matt Johnson's Blog - ${title}`} {description} type="article" />
 
 <article class="blog">
-	<slot />
+	{@render children()}
 </article>

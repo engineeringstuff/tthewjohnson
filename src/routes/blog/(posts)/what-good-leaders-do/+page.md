@@ -1,6 +1,7 @@
 ---
 title: 'What Good Leaders Do'
-description: '.'
+description: "Good leadership is essential for the success and growth of any organization. Effective leaders possess a range of qualities and exhibit specific behaviors that inspire and motivate their teams..."
+date: '2023-06-12'
 ---
 
 12th June 2023

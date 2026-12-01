@@ -1,6 +1,7 @@
 ---
 title: 'What is the Supercloud?'
 description: 'Exploring the concept of the Supercloud and its implications for modern web applications.'
+date: '2023-05-24'
 ---
 
 24th May 2023

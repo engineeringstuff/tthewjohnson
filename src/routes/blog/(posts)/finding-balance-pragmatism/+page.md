@@ -1,6 +1,7 @@
 ---
 title: 'Finding Balance: Pragmatic Software Delivery'
 description: 'Exploring the need for a balanced approach between technical excellence and delivering business value in software development.'
+date: '2023-05-26'
 ---
 
 26th May 2023

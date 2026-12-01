@@ -1,6 +1,7 @@
 ---
-title: 'Handle, Don\'t Throw'
-description: '.'
+title: "Handle, Don't Throw"
+description: 'A rule that has served me well when building applications is to "handle, don''t throw" when dealing with exceptions. It''s a mindset I try to instill in others when mentoring or working alongside them...'
+date: '2023-06-07'
 ---
 
 7th June 2023

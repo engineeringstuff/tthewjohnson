@@ -1,21 +1,25 @@
 <script lang="ts">
-	import siteMetaData from '$lib/siteMetaData';
+	import { getPosts } from '#lib/blog';
+	import Seo from '#lib/Seo.svelte';
+	import siteMetaData from '#lib/siteMetaData';
+
+	const posts = getPosts();
 </script>
 
-<svelte:head>
-	<title>Blog</title>
-	<meta name="description" content="Matt Johnson's' Blog" />
-</svelte:head>
+<Seo
+	title="Blog | Matt Johnson"
+	description={`${siteMetaData.author}'s blog: leadership, software engineering and architecture.`}
+/>
 
 <div class="content">
 	<h1>Blog</h1>
 	<ul class="blog-posts">
-		{#each siteMetaData.blog as { title, url, datePublished, description }, i}
+		{#each posts as { title, url, date, displayDate, description } (url)}
 			<li>
 				<a href={url}>
 					{title}
 				</a>
-				<time>{datePublished}</time>
+				<time datetime={date}>{displayDate}</time>
 				<p>{description}</p>
 			</li>
 		{/each}

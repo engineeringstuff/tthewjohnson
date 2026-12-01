@@ -1,6 +1,7 @@
 ---
 title: 'Monoliths are good, but not that good'
 description: 'Exploring the limitations of monolithic architectures in modern systems engineering.'
+date: '2023-05-22'
 ---
 
 22nd May 2023

@@ -1,6 +1,7 @@
 ---
-title: 'Ted Lasso can\'t teach you team management'
-description: 'I've recently found myself engrossed in Ted Lasso, despite not being a fan of football. While the show has its humorous and endearing moments, it made me contemplate...'
+title: "Ted Lasso can't teach you team management"
+description: "I've recently found myself engrossed in Ted Lasso, despite not being a fan of football. While the show has its humorous and endearing moments, it made me contemplate..."
+date: '2023-05-17'
 ---
 
 17th May 2023

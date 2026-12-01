@@ -69,6 +69,7 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .svelte-kit/
+.wrangler/
 
 .yarn/*
 !.yarn/cache

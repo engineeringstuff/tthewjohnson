@@ -1,6 +1,7 @@
 ---
 title: 'On Low Performing Teams'
-description: '.'
+description: "How to identify and fix low-performing teams, from low business impact and missed deadlines to strong technical leadership and better product relationships."
+date: '2023-06-23'
 ---
 
 23rd June 2023

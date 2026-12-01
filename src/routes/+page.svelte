@@ -1,76 +1,39 @@
 <script lang="ts">
-	import siteMetaData from '$lib/siteMetaData';
-	const svgSize = { class: 'pr-2 w-8' };
+	import AuthorSidebar from '#lib/AuthorSidebar.svelte';
+	import Seo from '#lib/Seo.svelte';
+	import siteMetaData from '#lib/siteMetaData';
 </script>
 
-<svelte:head>
-	<title>Home</title>
-	<meta name="description" content="Matt Johnson" />
-</svelte:head>
+<Seo title={siteMetaData.title} description={siteMetaData.slogan} />
 
-<div class="md:w-1/3 p-0 md:p-2 md:flex md:justify-center">
-	<div class="md:fixed">
-		<div class="md:block flex justify-center items-center">
-			<img
-				src={siteMetaData.author_image}
-				loading="lazy"
-				alt="me"
-				class="shadow-xl md:h-60 md:w-60 h-40 w-40 rounded-full"
-			/>
-			<div class="mb-2 mx-7 mt-4 justify-center items-center">
-				<h1 class="md:text-3xl text-2xl text-gray-800 font-bold dark:text-blue-100 text-left">
-					{siteMetaData.author}
-				</h1>
-				<div class="md:text-lg text-gray-600 dark:text-blue-100">
-					{siteMetaData.slogan}
-				</div>
-				<a
-					href="mailto:{siteMetaData.email}"
-					class="text-gray-600 md:hidden mt-1 dark:text-blue-100"
-				>
-					{siteMetaData.email}
-				</a>
-			</div>
-		</div>
-
-		<div class="mx-7 hidden md:block">
-			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/mail.svg" {...svgSize} alt="Email" />
-				<a href="mailto:{siteMetaData.email}">{siteMetaData.email}</a>
-			</div>
-			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/linkeding.svg" {...svgSize} alt="LinkedIn" />
-				<a target="_blank" rel="noreferrer" href={siteMetaData.linkedin}>LinkedIn</a>
-			</div>
-			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/github_new.svg" {...svgSize} alt="GitHub" />
-				<a target="_blank" rel="noreferrer" href={siteMetaData.github}>@engineeringstuff</a>
-			</div>
-		</div>
-	</div>
-</div>
+<AuthorSidebar />
 <div class="md:w-2/3 sm:px-8 px-2">
 	<div class="author-intro">
 		<h2>Hey there 👋</h2>
 		<p>
-			Hello, I'm Matt Johnson, a multi-award winning and highly experienced technologist with a track record of success
-			across a wide range of industries and technologies. With over two decades of engineering and
-			technical leadership experience, I've tackled some of the most complex challenges in the
-			field.
+			Hello, I'm Matt Johnson, a multi-award winning and highly experienced technologist with a
+			track record of success across a wide range of industries and technologies. With over two
+			decades of engineering and technical leadership experience, I've tackled some of the most
+			complex challenges in the field.
 		</p>
 		<p>My accomplishments include:</p>
 		<ul>
 			<li>CTO at a successful translation startup</li>
-			<li>I was the first hire and founding engineer for a translation company that eventually sold for £60 Million</li>
+			<li>
+				I was the first hire and founding engineer for a translation company that eventually sold
+				for £60 Million
+			</li>
 			<li>I led over 815 engineers for the UK Government, and helped to recruit over 400</li>
 			<li>I kick-started an API-gateway revolution in UK Government, saving over £300 annually</li>
 			<li>I am a Webby Awards Honoree</li>
-			<li>I led an R&D team for UK Government, leading on many projects, including Blockchain & AI/ML</li>
-			<li>I was a Subject Matter Expert for UK Government (Cabinet Office)</li>
-			<li>I was a Technology advisor to over 24 UK Government organizations, helping them save money</li>
 			<li>
-				I opened an overseas office, then built a team of 30 for a large UK consultancy
+				I led an R&D team for UK Government, leading on many projects, including Blockchain & AI/ML
 			</li>
+			<li>I was a Subject Matter Expert for UK Government (Cabinet Office)</li>
+			<li>
+				I was a Technology advisor to over 24 UK Government organizations, helping them save money
+			</li>
+			<li>I opened an overseas office, then built a team of 30 for a large UK consultancy</li>
 			<li>I created a large AI to match Jobs and Applicants</li>
 			<li>And many other things!</li>
 		</ul>
@@ -92,9 +55,15 @@
 				<time>October 2021 - Now</time>
 				<ul>
 					<li>Mixture of hands-on and architecture in a startup environment</li>
-					<li>Led architecture and development of in-house backend systems (Typescript, NestJS, Google Cloud, Postgres, REST, WebSockets, gRPC, GraphQL/Apollo)</li>
+					<li>
+						Led architecture and development of in-house backend systems (Typescript, NestJS, Google
+						Cloud, Postgres, REST, WebSockets, gRPC, GraphQL/Apollo)
+					</li>
 					<li>Extensive usage of Twilio, Workday and Salesforce</li>
-					<li>Lots of frontend work across various products (React/Redux, NextJS, TypeScript, HTML, CSS)</li>
+					<li>
+						Lots of frontend work across various products (React/Redux, NextJS, TypeScript, HTML,
+						CSS)
+					</li>
 					<li>Mobile-app development (React Native)</li>
 				</ul>
 			</li>
@@ -119,8 +88,8 @@
 				<time>Aug 2017 - Feb 2019</time>
 				<ul>
 					<li>
-						Led and managed over 815 engineers, in an organization of approximately 90,000
-						people overall
+						Led and managed over 815 engineers, in an organization of approximately 90,000 people
+						overall
 					</li>
 					<li>
 						Implementing the Spotify model of squads, tribes and guilds working with other heads of
@@ -159,7 +128,8 @@
 						Government and produced a 14 page dossier on the gaps with the UK.Gov Verify product
 					</li>
 					<li>
-						Lead Cabinet Office representative on Identity, SSO, Authentication and Authorization standards.
+						Lead Cabinet Office representative on Identity, SSO, Authentication and Authorization
+						standards.
 					</li>
 					<li>
 						Contributor to the Service Standard, Technology Code of Practice and Assessment design,
@@ -176,19 +146,37 @@
 				<ul>
 					<li>
 						Cross-discipline polyglot architect in the R&D and innovation function of the DWP
-						working in a very hands-on capacity on bleeding-edge technologies (blockchain, RPA, AI, VR)
+						working in a very hands-on capacity on bleeding-edge technologies (blockchain, RPA, AI,
+						VR)
 					</li>
 					<li>
 						Introduced open-standards, new technologies and new engineering practices into central
-						government using a polyglot cross-discipline approach involving Rust, Python,
-						Ruby, LUA, Java, C#, Typescript, JavaScript, CSS, HTML, OpenStack, MESOS, Kubernetes,
-						Docker, Kong, AI, hadoop, cassandra and lots more
+						government using a polyglot cross-discipline approach involving Rust, Python, Ruby, LUA,
+						Java, C#, Typescript, JavaScript, CSS, HTML, OpenStack, MESOS, Kubernetes, Docker, Kong,
+						AI, hadoop, cassandra and lots more
 					</li>
-					<li>Lead Architect of PIP Assessment Tool, which saved tens of millions of £ for the PIP program, and taxpayer</li>
 					<li>
-						I architected and built the Integration API Gateway - which saves government more than £400
-						million every year - it is talked about <a href="https://careers.dwp.gov.uk/our-teams/dwp-digital-engineering/key-to-successful-api-strategy/">here</a> and <a href="https://dwpdigital.blog.gov.uk/2021/12/08/guest-post-how-apis-kept-our-country-running-when-everything-stopped/">here</a>.<br />
-						This is National Critical Infrastructure built on Kong which I heavily modified to use Active Directory certificate-chaining to sign JWTs and encrypt JWEs<br />
+						Lead Architect of PIP Assessment Tool, which saved tens of millions of £ for the PIP
+						program, and taxpayer
+					</li>
+					<li>
+						I architected and built the Integration API Gateway - which saves government more than
+						£400 million every year - it is talked about <a
+							href="https://careers.dwp.gov.uk/our-teams/dwp-digital-engineering/key-to-successful-api-strategy/"
+						>
+							here
+						</a>
+						and
+						<a
+							href="https://dwpdigital.blog.gov.uk/2021/12/08/guest-post-how-apis-kept-our-country-running-when-everything-stopped/"
+						>
+							here
+						</a>
+						.
+						<br />
+						This is National Critical Infrastructure built on Kong which I heavily modified to use Active
+						Directory certificate-chaining to sign JWTs and encrypt JWEs
+						<br />
 						It provides a zero-trust layer for key assets at DWP
 					</li>
 				</ul>

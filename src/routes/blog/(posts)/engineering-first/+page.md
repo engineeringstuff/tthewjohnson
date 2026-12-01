@@ -1,6 +1,7 @@
 ---
 title: 'Engineering First'
 description: 'Exploring the Engineering First principle and its benefits in achieving faster, better product delivery while addressing common concerns.'
+date: '2023-06-02'
 ---
 
 2nd June 2023
