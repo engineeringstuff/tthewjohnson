@@ -6,7 +6,7 @@ export interface BlogPost extends BlogPostMetadata {
 	displayDate: string;
 }
 
-const modules = import.meta.glob<BlogPostMetadata>('/src/routes/blog/(posts)/*/+page.md', {
+const modules = import.meta.glob<BlogPostMetadata>('/src/routes/blog/\\(posts\\)/*/+page.md', {
 	eager: true,
 	query: '?metadata',
 	import: 'metadata'

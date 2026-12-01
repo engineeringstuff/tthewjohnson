@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { getPosts } from '#lib/blog';
+import { GET } from './+server';
+
+describe('sitemap', () => {
+	it('serves XML listing the static pages and every post', async () => {
+		const response = await GET();
+		expect(response.status).toBe(200);
+		expect(response.headers.get('content-type')).toBe('application/xml');
+
+		const xml = await response.text();
+		for (const path of ['/', '/blog', '/about']) {
+			expect(xml).toContain(`<loc>https://ma.tthewjohnson.com${path}</loc>`);
+		}
+
+		for (const post of getPosts()) {
+			expect(xml).toContain(`<loc>https://ma.tthewjohnson.com${post.url}</loc>`);
+		}
+	});
+});
