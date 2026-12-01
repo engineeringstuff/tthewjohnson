@@ -18,6 +18,7 @@
 		"build": "vite build",
 		"dev": "vite dev",
 		"preview": "vite preview",
+		"predeploy": "npm run build",
 		"deploy": "wrangler deploy",
 		"lint": "eslint .",
 		"check": "svelte-check",

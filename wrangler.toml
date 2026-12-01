@@ -2,3 +2,16 @@ compatibility_date = "2026-11-15"
 account_id = "0f7db1e3077a17b4ebaf2826a18832ec"
 
 name = "tthewjohnson"
+workers_dev = true
+
+[[routes]]
+pattern = "ma.tthewjohnson.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.tthewjohnson.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.ma.tthewjohnson.com"
+custom_domain = true
