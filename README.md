@@ -21,8 +21,9 @@ This repository holds the source code to my blog (hosted at the URI above).
 1. Authenticate `wrangler` with `CLOUDFLARE_API_TOKEN`
 1. Run `npm run deploy` to build and deploy the static site to the `tthewjohnson` Worker
 1. Run `npm run deploy:redirect` to deploy the apex/`www` redirect Worker
-   - The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account
-   - `www` and apex redirects 301 to `ma.tthewjohnson.com`; the static site is served from `ma`
+   - Always deploy the main site with `npm run deploy`; it rebuilds first so Wrangler uses the current route configuration
+   * The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account
+   * `www` and apex redirects 301 to `ma.tthewjohnson.com`; the static site is served from `ma`
 
 ## What's the stack?
 
