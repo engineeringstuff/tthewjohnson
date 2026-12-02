@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { resolve } from '$app/paths';
 	import siteMetaData from '#lib/siteMetaData';
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
@@ -8,7 +9,6 @@
 
 	let { data, children }: LayoutProps = $props();
 	let dark = $state(false);
-	const svgSize = { class: 'w-8 h-8' };
 
 	onMount(() => {
 		dark = document.documentElement.classList.contains('dark');
@@ -17,6 +17,9 @@
 	function toggleTheme() {
 		dark = !dark;
 		document.documentElement.classList.toggle('dark', dark);
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute('content', dark ? '#111827' : '#ffffff');
 		try {
 			localStorage.setItem('theme', dark ? 'dark' : 'light');
 		} catch (error) {
@@ -32,19 +35,20 @@
 				<div>
 					<ul>
 						<li>
-							<a href="/">Home</a>
+							<a href={resolve('/')}>Home</a>
 						</li>
 						<li>
-							<a href="/blog">Blog</a>
+							<a href={resolve('/blog')}>Blog</a>
 						</li>
 						<li>
-							<a href="/about">About Me</a>
+							<a href={resolve('/about')}>About Me</a>
 						</li>
 						<li>
 							<button
 								type="button"
 								onclick={toggleTheme}
 								aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+								aria-pressed={dark}
 								class="block md:inline-block px-4 py-3 text-gray-900 dark:text-white hover:text-gray-900 font-bold text-lg md:text-2xl"
 							>
 								{dark ? 'Light' : 'Dark'}
@@ -69,23 +73,23 @@
 			<footer>
 				<div>
 					<div class="media-icons">
-						<a target="_blank" rel="noreferrer" href={siteMetaData.github}>
+						<a target="_blank" rel="noreferrer" href="https://github.com/engineeringstuff">
 							<span class="sr-only">github</span>
-							<img {...svgSize} src="/icon/github_new.svg" alt="GitHub" />
+							<img class="w-8 h-8" src="/icon/github_new.svg" alt="GitHub" />
 						</a>
-						<a target="_blank" rel="noreferrer" href={siteMetaData.linkedin}>
+						<a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/codingjohnson/">
 							<span class="sr-only">Linkedin</span>
-							<img {...svgSize} src="/icon/linkeding.svg" alt="LinkedIn" />
+							<img class="w-8 h-8" src="/icon/linkeding.svg" alt="LinkedIn" />
 						</a>
-						<a target="_blank" rel="noreferrer" href="mailto:{siteMetaData.email}">
+						<a target="_blank" rel="noreferrer" href="mailto:m@tthewjohnson.com">
 							<span class="sr-only">mail</span>
-							<img {...svgSize} src="/icon/mail.svg" alt="Email" />
+							<img class="w-8 h-8" src="/icon/mail.svg" alt="Email" />
 						</a>
 					</div>
 					<div class="copyright">
 						<div>Copyright © {new Date().getFullYear()}</div>
 						<div>•</div>
-						<a href="/">{siteMetaData.author}'s blog - {siteMetaData.slogan}</a>
+						<a href={resolve('/')}>{siteMetaData.author}'s blog - {siteMetaData.slogan}</a>
 					</div>
 				</div>
 			</footer>

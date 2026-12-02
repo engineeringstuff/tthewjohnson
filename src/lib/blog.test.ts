@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { getPosts } from './blog';
 
+const postFiles = import.meta.glob('/src/routes/blog/\\(posts\\)/*/+page.md');
+
 describe('getPosts', () => {
 	const posts = getPosts();
 
 	it('returns every markdown post', () => {
-		expect(posts).toHaveLength(10);
+		expect(posts).toHaveLength(Object.keys(postFiles).length);
 	});
 
 	it('includes the low-performing-teams post and excludes the demo', () => {

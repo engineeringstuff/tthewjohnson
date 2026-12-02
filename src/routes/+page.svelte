@@ -190,7 +190,7 @@
 					you're interested then you can browse <a
 						target="_blank"
 						rel="noreferrer"
-						href={siteMetaData.linkedin}
+						href="https://www.linkedin.com/in/codingjohnson/"
 					>
 						my LinkedIn profile
 					</a>

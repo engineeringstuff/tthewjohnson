@@ -6,7 +6,17 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
 	{
-		ignores: ['.svelte-kit/', 'build/', 'dist/', 'node_modules/', '.wrangler/', 'package-lock.json']
+		ignores: [
+			'.svelte-kit/',
+			'build/',
+			'dist/',
+			'node_modules/',
+			'.wrangler/',
+			'coverage/',
+			'test-results/',
+			'playwright-report/',
+			'package-lock.json'
+		]
 	},
 	js.configs.recommended,
 	...tseslint.configs.recommended,

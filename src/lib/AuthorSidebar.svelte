@@ -1,7 +1,5 @@
 <script lang="ts">
 	import siteMetaData from '#lib/siteMetaData';
-
-	const svgSize = { class: 'pr-2 w-8' };
 </script>
 
 <div class="md:w-1/3 p-0 md:p-2 md:flex md:justify-center">
@@ -20,10 +18,7 @@
 				<div class="md:text-lg text-gray-600 dark:text-blue-100">
 					{siteMetaData.slogan}
 				</div>
-				<a
-					href="mailto:{siteMetaData.email}"
-					class="text-gray-600 md:hidden mt-1 dark:text-blue-100"
-				>
+				<a href="mailto:m@tthewjohnson.com" class="text-gray-600 md:hidden mt-1 dark:text-blue-100">
 					{siteMetaData.email}
 				</a>
 			</div>
@@ -31,16 +26,20 @@
 
 		<div class="mx-7 hidden md:block">
 			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/mail.svg" {...svgSize} alt="Email" />
-				<a href="mailto:{siteMetaData.email}">{siteMetaData.email}</a>
+				<img src="/icon/mail.svg" class="pr-2 w-8" alt="Email" />
+				<a href="mailto:m@tthewjohnson.com">{siteMetaData.email}</a>
 			</div>
 			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/linkeding.svg" {...svgSize} alt="LinkedIn" />
-				<a target="_blank" rel="noreferrer" href={siteMetaData.linkedin}>LinkedIn</a>
+				<img src="/icon/linkeding.svg" class="pr-2 w-8" alt="LinkedIn" />
+				<a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/codingjohnson/">
+					LinkedIn
+				</a>
 			</div>
 			<div class="my-2 text-gray-600 flex dark:text-blue-100">
-				<img src="/icon/github_new.svg" {...svgSize} alt="GitHub" />
-				<a target="_blank" rel="noreferrer" href={siteMetaData.github}>@engineeringstuff</a>
+				<img src="/icon/github_new.svg" class="pr-2 w-8" alt="GitHub" />
+				<a target="_blank" rel="noreferrer" href="https://github.com/engineeringstuff">
+					@engineeringstuff
+				</a>
 			</div>
 		</div>
 	</div>

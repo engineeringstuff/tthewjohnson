@@ -70,6 +70,10 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .svelte-kit/
 .wrangler/
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
 
 .yarn/*
 !.yarn/cache

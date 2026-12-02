@@ -17,4 +17,8 @@ describe('formatDate', () => {
 		expect(formatDate('2023-06-12')).toBe('12th June 2023');
 		expect(formatDate('2023-06-13')).toBe('13th June 2023');
 	});
+
+	it('rejects an invalid date', () => {
+		expect(() => formatDate('not-a-date')).toThrow('Invalid date: not-a-date');
+	});
 });

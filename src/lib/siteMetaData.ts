@@ -10,11 +10,8 @@ export interface SiteMetaData {
 	author_image: string;
 	slogan: string;
 	siteUrl: string;
-	siteLogo: string;
 	image: string;
 	email: string;
-	github: string;
-	linkedin: string;
 }
 
 const siteMetaData: SiteMetaData = {
@@ -23,11 +20,8 @@ const siteMetaData: SiteMetaData = {
 	author_image: '/author.jpg',
 	slogan: 'an experienced leader in technology',
 	siteUrl: 'https://ma.tthewjohnson.com',
-	siteLogo: '/author.jpg',
-	image: '/author.jpg',
-	email: 'm@tthewjohnson.com',
-	github: 'https://github.com/engineeringstuff',
-	linkedin: 'https://www.linkedin.com/in/codingjohnson/'
+	image: '/og.jpg',
+	email: 'm@tthewjohnson.com'
 };
 
 export default siteMetaData;
