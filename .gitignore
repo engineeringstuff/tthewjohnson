@@ -82,3 +82,6 @@ vite.config.ts.timestamp-*
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+/.screens/
+
+/headshot1.png

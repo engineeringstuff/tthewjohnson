@@ -8,20 +8,27 @@ export interface SiteMetaData {
 	title: string;
 	author: string;
 	author_image: string;
-	slogan: string;
+	description: string;
 	siteUrl: string;
 	image: string;
-	email: string;
+	bookingUrl: string;
+	bookingServiceParam: string;
+	linkedin: string;
+	github: string;
 }
 
 const siteMetaData: SiteMetaData = {
-	title: 'Matt Johnson | an experienced leader in technology',
+	title: 'Matt Johnson | AI & technology consulting',
 	author: 'Matt Johnson',
-	author_image: '/author.jpg',
-	slogan: 'an experienced leader in technology',
+	author_image: '/headshot.jpg',
+	description:
+		'I help CEOs and CTOs decide what to build, what to fix and where AI can earn its keep.',
 	siteUrl: 'https://ma.tthewjohnson.com',
 	image: '/og.jpg',
-	email: 'm@tthewjohnson.com'
+	bookingUrl: 'https://calendly.com/tech-expert/intro',
+	bookingServiceParam: 'a2',
+	linkedin: 'https://www.linkedin.com/in/uk-ai-expert/',
+	github: 'https://github.com/engineeringstuff'
 };
 
 export default siteMetaData;

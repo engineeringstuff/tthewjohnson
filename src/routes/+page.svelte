@@ -1,205 +1,130 @@
 <script lang="ts">
-	import AuthorSidebar from '#lib/AuthorSidebar.svelte';
+	import { resolve } from '$app/paths';
+	import BookingLink from '#lib/BookingLink.svelte';
 	import Seo from '#lib/Seo.svelte';
+	import ArrowUpRight from '#lib/icons/ArrowUpRight.svelte';
+	import CurvedArrow from '#lib/icons/CurvedArrow.svelte';
+	import Sparkle from '#lib/icons/Sparkle.svelte';
+	import Strokes from '#lib/icons/Strokes.svelte';
+	import Underline from '#lib/icons/Underline.svelte';
+	import { featuredService, serviceColors, serviceDomains } from '#lib/services';
 	import siteMetaData from '#lib/siteMetaData';
 </script>
 
-<Seo title={siteMetaData.title} description={siteMetaData.slogan} />
+<Seo title={siteMetaData.title} description={siteMetaData.description} />
 
-<AuthorSidebar />
-<div class="md:w-2/3 sm:px-8 px-2">
-	<div class="author-intro">
-		<h2>Hey there 👋</h2>
-		<p>
-			Hello, I'm Matt Johnson, a multi-award winning and highly experienced technologist with a
-			track record of success across a wide range of industries and technologies. With over two
-			decades of engineering and technical leadership experience, I've tackled some of the most
-			complex challenges in the field.
-		</p>
-		<p>My accomplishments include:</p>
-		<ul>
-			<li>CTO at a successful translation startup</li>
-			<li>
-				I was the first hire and founding engineer for a translation company that eventually sold
-				for £60 Million
-			</li>
-			<li>I led over 815 engineers for the UK Government, and helped to recruit over 400</li>
-			<li>I kick-started an API-gateway revolution in UK Government, saving over £300 annually</li>
-			<li>I am a Webby Awards Honoree</li>
-			<li>
-				I led an R&D team for UK Government, leading on many projects, including Blockchain & AI/ML
-			</li>
-			<li>I was a Subject Matter Expert for UK Government (Cabinet Office)</li>
-			<li>
-				I was a Technology advisor to over 24 UK Government organizations, helping them save money
-			</li>
-			<li>I opened an overseas office, then built a team of 30 for a large UK consultancy</li>
-			<li>I created a large AI to match Jobs and Applicants</li>
-			<li>And many other things!</li>
-		</ul>
-		<p>
-			Throughout my career, I've been passionate about pushing the boundaries of what's possible in
-			software engineering. Whether it's designing scalable systems, optimizing performance, or
-			navigating complex regulatory environments, I thrive on tackling tough challenges and
-			delivering innovative solutions.
-		</p>
+<section class="mx-auto max-w-[1180px] px-6 pt-10 sm:pt-16 lg:pt-20">
+	<div class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+		<div class="relative">
+			<Sparkle class="absolute -top-8 right-0 hidden h-12 w-12 text-accent sm:block" />
+			<h1
+				class="font-heading text-[1.8rem] leading-[0.94] font-black tracking-[-0.045em] min-[360px]:text-[2.2rem] sm:text-[clamp(2.8rem,5.2vw,4.4rem)]"
+			>
+				Make the hard
+				<br class="hidden sm:block" />
+				technology calls
+				<br class="hidden sm:block" />
+				<span class="whitespace-nowrap">
+					with
+					<span class="relative inline-block">
+						confidence.
+						<Underline class="absolute -bottom-2 left-0 h-3 w-full text-accent" />
+					</span>
+				</span>
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/75 sm:text-xl dark:text-cream/75">
+				{siteMetaData.description}
+			</p>
+			<div class="relative mt-8 inline-flex">
+				<BookingLink />
+				<CurvedArrow class="absolute -top-2 -right-28 hidden h-24 w-28 text-coral lg:block" />
+			</div>
+		</div>
+
+		<div class="relative mx-auto w-full max-w-md lg:max-w-none">
+			<Strokes class="absolute -top-6 -right-4 h-10 w-10 text-ink sm:-right-6 dark:text-cream" />
+			<div class="overflow-hidden rounded-[2rem] border-2 border-ink bg-peach">
+				<img
+					src="/headshot.jpg"
+					alt="Portrait of Matt Johnson"
+					width="900"
+					height="900"
+					loading="eager"
+					class="block aspect-square h-full w-full object-cover"
+				/>
+			</div>
+			<p class="mt-4 text-center text-sm font-semibold text-ink/70 sm:text-base dark:text-cream/70">
+				Matt Johnson · CTO, AI & data platforms
+			</p>
+		</div>
 	</div>
-	<div class="time-line">
-		<ol>
-			<li>
-				<span><img src="/icon/key.svg" alt="The Key icon" /></span>
-				<h3>
-					Architect at Healthcare Startup, California
-					<span>Current</span>
-				</h3>
-				<time>October 2021 - Now</time>
-				<ul>
-					<li>Mixture of hands-on and architecture in a startup environment</li>
-					<li>
-						Led architecture and development of in-house backend systems (Typescript, NestJS, Google
-						Cloud, Postgres, REST, WebSockets, gRPC, GraphQL/Apollo)
-					</li>
-					<li>Extensive usage of Twilio, Workday and Salesforce</li>
-					<li>
-						Lots of frontend work across various products (React/Redux, NextJS, TypeScript, HTML,
-						CSS)
-					</li>
-					<li>Mobile-app development (React Native)</li>
-				</ul>
-			</li>
-			<li>
-				<span><img src="/icon/scot.svg" alt="Scottish icon" /></span>
-				<h3>Lead Architect, Scottish Government</h3>
-				<time>Feb 2019 - Oct 2021</time>
-				<ul>
-					<li>Innovation in Public Sector award</li>
-					<li>Founded and hired engineering teams</li>
-					<li>Cloud/AWS architecture design, strategy, architecture</li>
-					<li>
-						Transformation away from legacy suppliers, with an emphasis on Digital First and GDS
-						Service Standard compliance. As well as overall reduction in operating costs across
-						several systems
-					</li>
-				</ul>
-			</li>
-			<li>
-				<span><img src="/icon/union.svg" alt="Union Jack icon" /></span>
-				<h3>Head of Engineering & DevOps, UK Government (DWP)</h3>
-				<time>Aug 2017 - Feb 2019</time>
-				<ul>
-					<li>
-						Led and managed over 815 engineers, in an organization of approximately 90,000 people
-						overall
-					</li>
-					<li>
-						Implementing the Spotify model of squads, tribes and guilds working with other heads of
-						roles, devolving responsibilities and leading by example
-					</li>
-					<li>
-						Complex and challenging working environment with multiple stakeholders across multiple
-						lines of business
-					</li>
-					<li>Defining technical standards &amp; policies across DWP Digital</li>
-					<li>
-						Advising and shaping critical work on core programmes of work across the organization
-					</li>
-					<li>
-						Founded a purposeful culture of devolved responsibilities, flat management, community
-						engagement and servant-leader management in the Engineering community
-					</li>
-					<li>
-						Setting a vision for transformation away from Legacy systems with a practical strategy
-						to reduce the dependency on COBOL working with local universities
-					</li>
-				</ul>
-			</li>
-			<li>
-				<span><img src="/icon/union.svg" alt="Union Jack icon" /></span>
-				<h3>Senior Architect, UK Government (GDS, Cabinet Office)</h3>
-				<time>Nov 2016 - Aug 2017</time>
-				<ul>
-					<li>Advised HM Treasury and Cabinet Office Spend Controls</li>
-					<li>
-						Worked across DVLA, DVSA, MMO, DEFRA, MOD, CPS, GLD, Companies House, DFE, DWP, DBS and
-						MCA to advise on Service Standard compliance
-					</li>
-					<li>
-						Led internal Assessment of Gov.Verify, as a Subject Matter Expert on identity for the UK
-						Government and produced a 14 page dossier on the gaps with the UK.Gov Verify product
-					</li>
-					<li>
-						Lead Cabinet Office representative on Identity, SSO, Authentication and Authorization
-						standards.
-					</li>
-					<li>
-						Contributor to the Service Standard, Technology Code of Practice and Assessment design,
-						structure and practice
-					</li>
-					<li>Lead Technical Assessor in dozens of Service Assessments</li>
-					<li>Hands on across government</li>
-				</ul>
-			</li>
-			<li>
-				<span><img src="/icon/union.svg" alt="Union Jack icon" /></span>
-				<h3>Senior Architect in R&D, UK Government (DWP)</h3>
-				<time>Apr 2015 - Nov 2016</time>
-				<ul>
-					<li>
-						Cross-discipline polyglot architect in the R&D and innovation function of the DWP
-						working in a very hands-on capacity on bleeding-edge technologies (blockchain, RPA, AI,
-						VR)
-					</li>
-					<li>
-						Introduced open-standards, new technologies and new engineering practices into central
-						government using a polyglot cross-discipline approach involving Rust, Python, Ruby, LUA,
-						Java, C#, Typescript, JavaScript, CSS, HTML, OpenStack, MESOS, Kubernetes, Docker, Kong,
-						AI, hadoop, cassandra and lots more
-					</li>
-					<li>
-						Lead Architect of PIP Assessment Tool, which saved tens of millions of £ for the PIP
-						program, and taxpayer
-					</li>
-					<li>
-						I architected and built the Integration API Gateway - which saves government more than
-						£400 million every year - it is talked about <a
-							href="https://careers.dwp.gov.uk/our-teams/dwp-digital-engineering/key-to-successful-api-strategy/"
-						>
-							here
-						</a>
-						and
-						<a
-							href="https://dwpdigital.blog.gov.uk/2021/12/08/guest-post-how-apis-kept-our-country-running-when-everything-stopped/"
-						>
-							here
-						</a>
-						.
-						<br />
-						This is National Critical Infrastructure built on Kong which I heavily modified to use Active
-						Directory certificate-chaining to sign JWTs and encrypt JWEs
-						<br />
-						It provides a zero-trust layer for key assets at DWP
-					</li>
-				</ul>
-			</li>
-			<li>
-				<span><img src="/icon/academy.svg" alt="Workplace Icon" /></span>
-				<h3>Lots of other stuff</h3>
-				<time>Jan 1995 - Apr 2015</time>
-				<p>
-					I've done many more things over this period of my life, too much to list here. But if
-					you're interested then you can browse <a
-						target="_blank"
-						rel="noreferrer"
-						href="https://www.linkedin.com/in/codingjohnson/"
-					>
-						my LinkedIn profile
-					</a>
-					.
-					<br />
-					I got my start in technology when I created websites, marketing material and business plans
-					for my parents businesses back in 1995 when I was in my teenage years.
-				</p>
-			</li>
-		</ol>
+</section>
+
+<div class="mt-14 border-y-2 border-ink/70 dark:border-cream/20">
+	<div
+		class="mx-auto flex max-w-[1180px] flex-col gap-4 px-6 py-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"
+	>
+		<p class="text-lg font-bold sm:text-xl">Led 819 engineers at DWP, UK Government</p>
+		<span class="hidden h-6 w-px bg-ink/30 sm:block dark:bg-cream/20"></span>
+		<p class="text-lg font-bold sm:text-xl">
+			Worked with the UK Cabinet Office on AI coding adoption
+		</p>
 	</div>
 </div>
+
+<section class="mx-auto max-w-[1180px] px-6 pt-12">
+	<div
+		class="grid gap-8 rounded-3xl border-2 border-ink bg-lavender p-6 text-ink sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
+	>
+		<div>
+			<p class="eyebrow">{featuredService.eyebrow}</p>
+			<h2
+				class="mt-3 font-heading text-4xl leading-[0.95] font-black tracking-tight sm:text-5xl lg:text-6xl"
+			>
+				{featuredService.title}
+			</h2>
+			<p class="mt-5 max-w-lg text-lg leading-relaxed text-ink/80">{featuredService.summary}</p>
+			<a
+				href={resolve('/services#technology-direction-review')}
+				class="mt-6 inline-flex items-center gap-2 py-2.5 font-bold underline decoration-2 underline-offset-4"
+			>
+				Ask about the review
+				<ArrowUpRight class="h-4 w-4" />
+			</a>
+		</div>
+		<div class="lg:border-l-2 lg:border-ink/25 lg:pl-10">
+			<h3 class="font-heading text-3xl font-black">What you get</h3>
+			<ul class="mt-4 divide-y divide-ink/25">
+				{#each featuredService.includes as item (item)}
+					<li class="py-4 text-lg leading-snug text-ink/90">{item}</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="mx-auto max-w-[1180px] px-6 py-16 sm:py-20">
+	<div class="flex items-end gap-4">
+		<h2 class="font-heading text-4xl leading-[0.95] font-black tracking-tight sm:text-5xl">
+			Other ways I can help
+		</h2>
+		<Sparkle class="mb-1 hidden h-10 w-10 text-accent sm:block" />
+	</div>
+
+	<div class="mt-8 grid gap-4 sm:grid-cols-2">
+		{#each serviceDomains as service (service.slug)}
+			<a
+				href={resolve('/services/[domain]', { domain: service.slug })}
+				class={`group relative flex min-h-[170px] flex-col justify-between rounded-2xl border-2 border-ink p-6 text-ink transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--color-ink)] dark:hover:shadow-[5px_5px_0_0_var(--color-cream)] ${serviceColors[service.color]}`}
+			>
+				<span class="eyebrow">{service.eyebrow}</span>
+				<span class="mt-6 font-heading text-2xl leading-tight font-black sm:text-3xl">
+					{service.primary.title}
+				</span>
+				<ArrowUpRight
+					class="absolute top-5 right-5 h-6 w-6 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+				/>
+			</a>
+		{/each}
+	</div>
+</section>

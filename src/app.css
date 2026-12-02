@@ -6,19 +6,66 @@
 	--font-hyperlegible:
 		'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
 		'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-heading:
+		'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+		sans-serif;
+	--color-cream: #f7f3e7;
+	--color-ink: #1b0b10;
+	--color-night: #151011;
+	--color-lavender: #e8dcff;
+	--color-lime: #d9f56a;
+	--color-peach: #ffb68f;
+	--color-accent: #c8f24d;
+	--color-coral: #e58a5e;
 }
 
 @layer base {
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
 	body {
-		@apply font-hyperlegible;
+		@apply bg-cream font-hyperlegible text-ink antialiased;
 	}
-	h1 {
-		@apply text-2xl text-center;
+	.dark body {
+		@apply bg-night text-cream;
 	}
-	h2 {
-		@apply text-xl;
+	::selection {
+		background-color: var(--color-accent);
+		color: var(--color-ink);
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 3px;
+	}
+	.dark :focus-visible {
+		outline-color: var(--color-cream);
 	}
 
+	@font-face {
+		font-family: 'Archivo';
+		font-style: normal;
+		font-weight: 100 900;
+		font-stretch: 100%;
+		font-display: swap;
+		src: url('/fonts/archivo/Archivo-Variable-latin-ext.woff2') format('woff2');
+		unicode-range:
+			U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+			U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+			U+A720-A7FF;
+	}
+	@font-face {
+		font-family: 'Archivo';
+		font-style: normal;
+		font-weight: 100 900;
+		font-stretch: 100%;
+		font-display: swap;
+		src: url('/fonts/archivo/Archivo-Variable-latin.woff2') format('woff2');
+		unicode-range:
+			U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+			U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
 	@font-face {
 		font-family: 'Atkinson Hyperlegible';
 		font-style: italic;
@@ -110,141 +157,89 @@
 }
 
 @layer components {
-	.header {
-		@apply md:max-w-6xl mx-auto sticky top-0 z-50 bg-white dark:bg-gray-900;
-	}
-	.header > div {
-		@apply flex flex-wrap items-center justify-center px-10 md:py-4 py-0 sm:py-2 overflow-hidden border-b border-gray-200 text-2xl sm:px-4 md:overflow-visible md:px-2;
-	}
-	.header ul {
-		@apply flex justify-center m-0 w-full md:w-auto;
-	}
-	.header ul a {
-		@apply block md:inline-block px-4 py-3 no-underline text-gray-900 dark:text-white dark:hover:text-white hover:text-gray-900 font-bold text-lg md:text-2xl;
+	.eyebrow {
+		@apply text-xs font-bold uppercase tracking-[0.18em];
 	}
 
-	footer > div {
-		@apply flex flex-col items-center mt-16;
+	.blog {
+		@apply text-lg leading-8 text-ink dark:text-cream/90;
 	}
-	footer .media-icons {
-		@apply flex mb-3 space-x-4;
+	.blog > :first-child {
+		@apply mt-0;
 	}
-	footer .media-icons > a {
-		@apply text-sm text-gray-500 transition hover:text-gray-600;
-	}
-	footer .copyright {
-		@apply flex mb-2 space-x-2 text-sm text-gray-500 dark:text-gray-400;
-	}
-
-	.author-intro {
-		@apply mb-6;
-	}
-	.author-intro > h2 {
-		@apply mt-6 text-4xl text-gray-700 font-bold capitalize dark:text-blue-100;
-	}
-	.author-intro > p {
-		@apply mt-8 mb-8 dark:text-blue-100 text-justify leading-relaxed;
-	}
-	.author-intro > ul {
-		@apply list-disc dark:text-blue-100;
-	}
-	.author-intro > ul > li {
-		@apply leading-relaxed ml-8 my-2;
-	}
-	.time-line {
-		@apply opacity-100 mt-10;
-	}
-	.time-line > ol {
-		@apply relative border-l border-gray-200 dark:border-gray-700;
-	}
-	.time-line > ol > li {
-		@apply mb-10 ml-6;
-	}
-	.time-line > ol > li > span {
-		@apply flex absolute -left-4 justify-center items-center w-8 h-8 bg-blue-200 rounded-full ring-8 ring-white dark:ring-gray-900 dark:bg-blue-900;
-	}
-	.time-line > ol > li > span > img {
-		@apply w-5 h-5 text-blue-600 dark:text-blue-400;
-	}
-	.time-line > ol > li > h3 {
-		@apply flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white;
-	}
-	.time-line > ol > li > h3 > span {
-		@apply bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3;
-	}
-	.time-line > ol > li > time {
-		@apply block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-400;
-	}
-	.time-line > ol > li > p {
-		@apply mb-4 text-base font-normal dark:text-blue-100 leading-relaxed;
-	}
-	.time-line > ol > li > ul {
-		@apply list-disc dark:text-blue-100;
-	}
-	.time-line > ol > li > ul > li {
-		@apply leading-relaxed ml-8 my-2;
-	}
-	body {
-		@apply bg-white dark:bg-gray-900;
-	}
-
-	.blog,
-	.content {
-		@apply text-left text-black dark:text-blue-100 overflow-auto max-w-prose m-auto;
-	}
-	.blog h1,
-	.content h1 {
-		@apply text-left text-4xl mb-4 font-bold;
+	.blog h1 {
+		@apply mt-12 mb-6 font-heading text-4xl leading-tight font-black tracking-tight sm:text-5xl;
 	}
 	.blog h2 {
-		@apply text-left text-3xl leading-10 my-2 font-bold;
+		@apply mt-12 mb-4 font-heading text-3xl leading-tight font-black tracking-tight;
 	}
 	.blog h3 {
-		@apply text-left text-2xl font-bold;
+		@apply mt-8 mb-3 font-heading text-2xl font-bold;
 	}
-	.blog ol {
-		@apply list-decimal pl-8 leading-8;
-	}
-	.blog ul {
-		@apply list-disc pl-8 leading-8;
-	}
-	.blog code {
-		@apply bg-gray-100 dark:bg-gray-700 p-1 font-mono;
-	}
-	.blog pre {
-		@apply py-4;
-	}
-	.blog pre code {
-		@apply block;
+	.blog h4 {
+		@apply mt-6 mb-2 font-heading text-xl font-bold;
 	}
 	.blog p {
-		@apply my-2 leading-8;
+		@apply my-5;
 	}
 	.blog a {
-		@apply underline text-blue-700 dark:text-blue-300;
+		@apply font-semibold underline decoration-ink/30 decoration-2 underline-offset-4 transition hover:decoration-ink dark:decoration-cream/30 dark:hover:decoration-cream;
+	}
+	.blog ul {
+		@apply my-5 list-disc space-y-2 pl-6;
+	}
+	.blog ol {
+		@apply my-5 list-decimal space-y-2 pl-6;
+	}
+	.blog li {
+		@apply pl-1;
 	}
 	.blog blockquote {
-		@apply pl-4 border-l-4 border-gray-200;
+		@apply my-8 border-l-4 border-ink pl-5 text-xl leading-relaxed italic dark:border-cream/40;
 	}
-	.blog td,
+	.blog code {
+		@apply rounded bg-ink/5 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-cream/10;
+	}
+	.blog pre {
+		@apply my-8 overflow-x-auto rounded-2xl border-2 border-ink bg-ink p-5 text-cream dark:border-cream/20;
+	}
+	.blog pre code {
+		@apply block bg-transparent p-0 text-cream;
+	}
+	.blog img {
+		@apply my-8 rounded-2xl border-2 border-ink;
+	}
+	.blog hr {
+		@apply my-12 border-ink/20 dark:border-cream/20;
+	}
+	.blog table {
+		@apply my-8 w-full border-collapse text-left;
+	}
+	.blog th,
+	.blog td {
+		@apply border-b border-ink/20 py-2 pr-4 align-top dark:border-cream/20;
+	}
 	.blog th {
-		@apply py-2 mr-2;
+		@apply font-bold;
 	}
+	.blog strong {
+		@apply font-bold;
+	}
+	.blog figure {
+		@apply my-8;
+	}
+	.blog figcaption {
+		@apply mt-3 text-sm text-ink/65 dark:text-cream/65;
+	}
+}
 
-	.content {
-		@apply block m-auto;
-	}
-
-	.blog-posts li {
-		@apply block py-6 border-b-2  border-gray-200;
-	}
-	.blog-posts li > a {
-		@apply block text-4xl font-bold;
-	}
-	.blog-posts li > p {
-		@apply block leading-8 text-xl py-4;
-	}
-	.blog-posts li > time {
-		@apply block leading-4 text-base;
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }

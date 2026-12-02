@@ -3,26 +3,34 @@ import { expect, test } from '@playwright/test';
 test('home renders with SEO tags', async ({ page }) => {
 	const response = await page.goto('/');
 	expect(response?.status()).toBe(200);
-	await expect(page).toHaveTitle('Matt Johnson | an experienced leader in technology');
+	await expect(page).toHaveTitle('Matt Johnson | AI & technology consulting');
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
 		'https://ma.tthewjohnson.com/'
 	);
 	await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+	await expect(page.getByRole('link', { name: 'Book a 20-minute intro' }).first()).toHaveAttribute(
+		'href',
+		'https://calendly.com/tech-expert/intro?a2=Intro+call'
+	);
+	const aiHref = await page
+		.getByRole('link', { name: /Assess an AI opportunity/ })
+		.getAttribute('href');
+	expect(aiHref).not.toBeNull();
+	expect(new URL(aiHref as string, page.url()).pathname).toBe('/services/ai');
 });
 
 test('blog lists posts newest first', async ({ page }) => {
 	await page.goto('/blog');
-	expect(await page.locator('.blog-posts li').count()).toBeGreaterThanOrEqual(10);
-	await expect(page.locator('.blog-posts a').first()).toHaveAttribute(
-		'href',
-		'/blog/low-performing-teams'
-	);
+	expect(await page.locator('.post-list li').count()).toBeGreaterThanOrEqual(10);
+	const firstHref = await page.locator('.post-list a').first().getAttribute('href');
+	expect(firstHref).not.toBeNull();
+	expect(new URL(firstHref as string, page.url()).pathname).toBe('/blog/low-performing-teams');
 });
 
 test('post page has canonical and social metadata', async ({ page }) => {
 	await page.goto('/blog/hello-world');
-	await expect(page).toHaveTitle("Matt Johnson's Blog - Why I Decided to Start a New Blog");
+	await expect(page).toHaveTitle('Why I Decided to Start a New Blog | Matt Johnson');
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
 		'https://ma.tthewjohnson.com/blog/hello-world'
@@ -41,9 +49,40 @@ test('theme toggle updates and persists', async ({ page }) => {
 	await page.getByRole('button', { name: 'Switch to dark theme' }).click();
 	await expect(html).toHaveClass(/dark/);
 	expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
-	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#111827');
+	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#151011');
 	await page.reload();
 	await expect(html).toHaveClass(/dark/);
+});
+
+test('services page renders the featured engagement', async ({ page }) => {
+	const response = await page.goto('/services');
+	expect(response?.status()).toBe(200);
+	await expect(page).toHaveTitle('Services | Matt Johnson');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Practical help');
+	await expect(page.locator('#technology-direction-review')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Ask about the review' })).toHaveAttribute(
+		'href',
+		'https://calendly.com/tech-expert/intro?a2=Technology+Direction+Review'
+	);
+});
+
+test('domain page leads with its primary service and shows selected work', async ({ page }) => {
+	const response = await page.goto('/services/ai');
+	expect(response?.status()).toBe(200);
+	await expect(page).toHaveTitle('Assess an AI opportunity | Matt Johnson');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Assess an AI opportunity');
+	await expect(page.getByText("How I've helped")).toBeVisible();
+	await expect(page.getByText('AI build-vs-buy review')).toBeVisible();
+	await expect(page.getByText('Mirrexa.ai').first()).toBeVisible();
+	await expect(page.getByText('Gaston.ai').first()).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Book a 20-minute intro' }).first()).toHaveAttribute(
+		'href',
+		'https://calendly.com/tech-expert/intro?a2=Assess+an+AI+opportunity'
+	);
+	await expect(page.getByRole('link', { name: 'Ask about this' }).first()).toHaveAttribute(
+		'href',
+		'https://calendly.com/tech-expert/intro?a2=AI+build-vs-buy+review'
+	);
 });
 
 test('unknown route returns 404', async ({ page }) => {

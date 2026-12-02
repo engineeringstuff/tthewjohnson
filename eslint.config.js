@@ -15,6 +15,7 @@ export default tseslint.config(
 			'coverage/',
 			'test-results/',
 			'playwright-report/',
+			'.screens/',
 			'package-lock.json'
 		]
 	},
@@ -24,6 +25,12 @@ export default tseslint.config(
 	{
 		languageOptions: {
 			globals: { ...globals.browser, ...globals.node }
+		}
+	},
+	{
+		files: ['src/routes/blog/+page.svelte'],
+		rules: {
+			'svelte/no-navigation-without-resolve': 'off'
 		}
 	},
 	{

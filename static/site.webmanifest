@@ -1,11 +1,12 @@
 {
-	"name": "Matt Johnson's Blog",
+	"name": "Matt Johnson",
 	"short_name": "Matt Johnson",
+	"description": "Technology consulting for CEOs and CTOs.",
 	"icons": [
 		{ "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
 		{ "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
 	],
-	"theme_color": "#111827",
-	"background_color": "#ffffff",
+	"theme_color": "#f7f3e7",
+	"background_color": "#f7f3e7",
 	"display": "standalone"
 }

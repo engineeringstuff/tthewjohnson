@@ -1,4 +1,5 @@
 import { getPosts } from '#lib/blog';
+import { serviceDomains } from '#lib/services';
 import siteMetaData from '#lib/siteMetaData';
 
 export const prerender = true;
@@ -8,7 +9,13 @@ function escape(value: string) {
 }
 
 export function GET() {
-	const pages: { url: string; lastmod?: string }[] = ['/', '/blog', '/about'].map((url) => ({
+	const pages: { url: string; lastmod?: string }[] = [
+		'/',
+		'/blog',
+		'/about',
+		'/services',
+		...serviceDomains.map(({ slug }) => `/services/${slug}`)
+	].map((url) => ({
 		url
 	}));
 

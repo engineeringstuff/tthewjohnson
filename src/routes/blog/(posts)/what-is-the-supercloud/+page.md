@@ -4,10 +4,6 @@ description: 'Exploring the concept of the Supercloud and its implications for m
 date: '2023-05-24'
 ---
 
-24th May 2023
-
-# What is the Supercloud?
-
 The Supercloud was originally a term coined by Carnegie Mellon University in their paper "[The Supercloud Vision](https://dl.acm.org/doi/10.1145/3132038)" which discusses a sort of meta-cloud on top of a multi-cloud (or multi-region) infrastructure. But I think that terminology is evolving, especially after some of the recent product offerings from Fly.io and Cloudflare - where [they add some more weight to the definition of what the Supercloud is](https://blog.cloudflare.com/welcome-to-the-supercloud-and-developer-week-2022/). In either case, it has positive implications for building modern web applications. While new technologies can be overwhelming to learn, the aim of the Supercloud is to simplify the developer experience and improve the user experience. In this article, I will primarily talk about my experience with Cloudflare's take on the Supercloud, but there are other providers with similarly mature offerings such as fly.io and section.io.
 
 ## Cloudflare's Offering

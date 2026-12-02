@@ -1,6 +1,6 @@
 # https://ma.tthewjohnson.com
 
-This repository holds the source code to my blog (hosted at the URI above).
+This repository holds the source code for my personal site: technology consulting, writing and background (hosted at the URI above).
 
 ## Getting started
 
@@ -9,6 +9,15 @@ This repository holds the source code to my blog (hosted at the URI above).
 1. Run `npm install` to install the dependencies
 1. Run `npm run dev` to start the website locally
 1. Run `npm run build` to generate the assets/files to be deployed
+
+## Content and booking
+
+1. Consulting copy and service definitions live in `src/lib/services.ts`
+1. The four domain pages (AI, innovation, government, engineering) are generated from `serviceDomains` in that file
+1. Career details and client outcomes are summarised from Matt's CVs; private client names are anonymised
+1. Site metadata and the booking link live in `src/lib/siteMetaData.ts`
+1. `bookingUrl` points to the free Calendly intro link; `bookingServiceParam` (`a2`) prefills the Service Type question
+1. Blog posts live in `src/routes/blog/(posts)`
 
 ## Testing
 
@@ -21,6 +30,7 @@ This repository holds the source code to my blog (hosted at the URI above).
 1. Authenticate `wrangler` with `CLOUDFLARE_API_TOKEN`
 1. Run `npm run deploy` to build and deploy the static site to the `tthewjohnson` Worker
 1. Run `npm run deploy:redirect` to deploy the apex/`www` redirect Worker
+1. Run `npm run deploy:preview` to build and deploy the noindexed staging site to `https://preview.tthewjohnson.com`
    - Always deploy the main site with `npm run deploy`; it rebuilds first so Wrangler uses the current route configuration
    * The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account
    * `www` and apex redirects 301 to `ma.tthewjohnson.com`; the static site is served from `ma`

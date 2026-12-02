@@ -19,3 +19,6 @@ yarn.lock
 /coverage/
 /test-results/
 /playwright-report/
+
+/.screens/
+/headshot1.png

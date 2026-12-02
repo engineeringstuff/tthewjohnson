@@ -1,14 +1,10 @@
 ---
 title: 'On Low Performing Teams'
-description: "How to identify and fix low-performing teams, from low business impact and missed deadlines to strong technical leadership and better product relationships."
+description: 'How to identify and fix low-performing teams, from low business impact and missed deadlines to strong technical leadership and better product relationships.'
 date: '2023-06-23'
 ---
 
-23rd June 2023
-
-# On Low Performing Teams
-
-A few too many times I've seen a team that's been struggling with a problem for approximately 6 months or so, only for the problem to be trivially resolved in a few days when given the correct technical direction. It shocks me that organizations can tolerate low-performing teams at all and that they struggle to identify them, and even worse, tolerate the slow pace of delivery. Even though team-members feel like things can be faster everyone goes through the motions of planning sprints, gazing at Gantt charts and promising deliverables for timelines that have already been missed without addressing the source of the issue. This tends to culminate in a culture of anticipated mediocrity, and learned-helplessness from those outside of the engineering teams, whilst also fostering a culture of mistrust in leadership from the technical teams who feel like they might be pulled in too many different directions to deliver anything meaningful.
+A few too many times I've seen a team that's been struggling with a problem for approximately 6 months or so, only for the problem to be trivially resolved in a few days when given the correct technical direction. It shocks me that organizations can tolerate low-performing teams at all and that they struggle to identify them, and even worse, tolerate the slow pace of delivery. Even though team-members feel like things can be faster everyone goes through the motions of planning sprints, gazing at Gantt charts and promising deliverables for timelines that have already been missed without addressing the source of the issue. This tends to culminate in a culture of anticipated mediocrity, and learned-helplessness from those outside of the engineering teams, while also fostering a culture of mistrust in leadership from the technical teams who feel like they might be pulled in too many different directions to deliver anything meaningful.
 
 ## Identifying Low Performing Teams
 

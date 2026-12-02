@@ -4,10 +4,6 @@ description: 'Exploring the Engineering First principle and its benefits in achi
 date: '2023-06-02'
 ---
 
-2nd June 2023
-
-## It's not about engineers, exactly
-
 When building engineering cultures I have previously used the principle of "Engineering First" as a guide for building not just excellent teams, but also excellent products and cross-discipline cultures. Some people might recoil at the name "Engineering First" since it might sound a little too exclusive, or place too much emphasis on engineering as a profession. But I hope to dispel those ideas and describe how an engineering first culture can assist your organization in delivering faster, better products.
 
 ## Starting at the start

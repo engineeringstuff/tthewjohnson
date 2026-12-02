@@ -6,7 +6,9 @@
 	"type": "module",
 	"imports": {
 		"#lib/blog": "./src/lib/blog.ts",
+		"#lib/booking": "./src/lib/booking.ts",
 		"#lib/format": "./src/lib/format.ts",
+		"#lib/services": "./src/lib/services.ts",
 		"#lib/siteMetaData": "./src/lib/siteMetaData.ts",
 		"#lib": "./src/lib",
 		"#lib/*": "./src/lib/*"
@@ -21,6 +23,7 @@
 		"predeploy": "npm run build",
 		"deploy": "wrangler deploy",
 		"deploy:redirect": "wrangler deploy --config redirect/wrangler.toml",
+		"deploy:preview": "npm run build && node scripts/prepare-preview.mjs && wrangler deploy --config wrangler.preview.toml",
 		"lint": "eslint .",
 		"check": "svelte-check",
 		"prepare": "svelte-kit sync",

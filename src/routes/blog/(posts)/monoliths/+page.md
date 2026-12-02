@@ -4,10 +4,6 @@ description: 'Exploring the limitations of monolithic architectures in modern sy
 date: '2023-05-22'
 ---
 
-22nd May 2023
-
-# Monoliths Are Good, but Not That Good
-
 [Martin Fowler's sage advice](https://martinfowler.com/bliki/MonolithFirst.html) to start with a monolith when designing software has been widely followed for years. Even during the heyday of microservices, I found myself adhering to this approach. However, there are now established and emerging paradigms where this rule-of-thumb no longer fits.
 
 ## Amazon's Shift

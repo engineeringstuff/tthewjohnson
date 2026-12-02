@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getPosts } from '#lib/blog';
+import { serviceDomains } from '#lib/services';
 import { GET } from './+server';
 
 describe('sitemap', () => {
@@ -9,7 +10,13 @@ describe('sitemap', () => {
 		expect(response.headers.get('content-type')).toBe('application/xml');
 
 		const xml = await response.text();
-		for (const path of ['/', '/blog', '/about']) {
+		for (const path of [
+			'/',
+			'/blog',
+			'/about',
+			'/services',
+			...serviceDomains.map(({ slug }) => `/services/${slug}`)
+		]) {
 			expect(xml).toContain(`<loc>https://ma.tthewjohnson.com${path}</loc>`);
 		}
 
