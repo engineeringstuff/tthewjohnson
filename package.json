@@ -24,6 +24,8 @@
 		"deploy": "wrangler deploy",
 		"deploy:redirect": "wrangler deploy --config redirect/wrangler.toml",
 		"deploy:preview": "npm run build && node scripts/prepare-preview.mjs && wrangler deploy --config wrangler.preview.toml",
+		"postdeploy": "node scripts/indexnow.mjs",
+		"indexnow": "node scripts/indexnow.mjs",
 		"lint": "eslint .",
 		"check": "svelte-check",
 		"prepare": "svelte-kit sync",

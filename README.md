@@ -35,6 +35,15 @@ This repository holds the source code for my personal site: technology consultin
    * The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account
    * `www` and apex redirects 301 to `ma.tthewjohnson.com`; the static site is served from `ma`
 
+## Search engine indexing
+
+1. `npm run deploy` submits every URL in `sitemap.xml` to [IndexNow](https://www.indexnow.org/) after a successful deploy (via `postdeploy`)
+1. Run `npm run indexnow` to submit the whole sitemap manually, or pass URLs to submit a subset:
+   - `npm run indexnow -- https://ma.tthewjohnson.com/blog/hello-world`
+1. IndexNow ownership is verified by `static/b1ee52157e2a49a09711306476a7bae0.txt`, served at the site root
+   - The key is also used by `scripts/indexnow.mjs`; keep the file name and contents in sync with the key in that script
+1. `https://ma.tthewjohnson.com/sitemap.xml` can also be submitted directly to Bing Webmaster Tools
+
 ## What's the stack?
 
 1. Hosted on [Cloudflare Workers](https://workers.cloudflare.com/) with static assets
