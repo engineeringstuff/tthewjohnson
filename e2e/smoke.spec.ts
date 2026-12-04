@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const siteConfig = JSON.parse(
+	readFileSync(new URL('../src/lib/siteConfig.json', import.meta.url), 'utf8')
+) as { siteUrl: string };
 
 test('home renders with SEO tags', async ({ page }) => {
 	const response = await page.goto('/');
@@ -6,7 +11,7 @@ test('home renders with SEO tags', async ({ page }) => {
 	await expect(page).toHaveTitle('Matt Johnson | AI & technology consulting');
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
-		'https://ma.tthewjohnson.com/'
+		`${siteConfig.siteUrl}/`
 	);
 	await expect(page.locator('meta[name="description"]')).toHaveCount(1);
 	await expect(page.getByRole('link', { name: 'Book a 20-minute intro' }).first()).toHaveAttribute(
@@ -33,11 +38,11 @@ test('post page has canonical and social metadata', async ({ page }) => {
 	await expect(page).toHaveTitle('Why I Decided to Start a New Blog | Matt Johnson');
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		'href',
-		'https://ma.tthewjohnson.com/blog/hello-world'
+		`${siteConfig.siteUrl}/blog/hello-world`
 	);
 	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
 		'content',
-		'https://ma.tthewjohnson.com/og.jpg'
+		`${siteConfig.siteUrl}/og.jpg`
 	);
 	await expect(page.locator('meta[name="description"]')).toHaveCount(1);
 });

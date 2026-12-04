@@ -99,7 +99,7 @@
 					onclick={() => setTheme(!dark)}
 					aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
 					aria-pressed={dark}
-					class="hidden h-11 w-11 place-items-center rounded-full border-2 border-ink/20 text-ink transition hover:border-ink sm:grid dark:border-cream/20 dark:text-cream dark:hover:border-cream"
+					class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink/20 text-ink transition hover:border-ink dark:border-cream/20 dark:text-cream dark:hover:border-cream"
 				>
 					<svg class="h-4 w-4 dark:hidden" viewBox="0 0 20 20" fill="none" aria-hidden="true">
 						<path

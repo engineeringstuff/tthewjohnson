@@ -1,7 +1,11 @@
 import { readFile } from 'node:fs/promises';
 
-const SITE_URL = 'https://ma.tthewjohnson.com';
-const KEY = 'b1ee52157e2a49a09711306476a7bae0';
+const siteConfig = JSON.parse(
+	await readFile(new URL('../src/lib/siteConfig.json', import.meta.url), 'utf8')
+);
+
+const SITE_URL = siteConfig.siteUrl;
+const KEY = siteConfig.indexNowKey;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const SITEMAP_PATH = '.svelte-kit/cloudflare/client/sitemap.xml';
 const MAX_URLS_PER_REQUEST = 10_000;

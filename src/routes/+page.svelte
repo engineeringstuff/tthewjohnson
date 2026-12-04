@@ -45,7 +45,7 @@
 			<Strokes class="absolute -top-6 -right-4 h-10 w-10 text-ink sm:-right-6 dark:text-cream" />
 			<div class="overflow-hidden rounded-[2rem] border-2 border-ink bg-peach">
 				<img
-					src="/headshot.jpg"
+					src={siteMetaData.author_image}
 					alt="Portrait of Matt Johnson"
 					width="900"
 					height="900"
@@ -118,9 +118,9 @@
 				class={`group relative flex min-h-[170px] flex-col justify-between rounded-2xl border-2 border-ink p-6 text-ink transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--color-ink)] dark:hover:shadow-[5px_5px_0_0_var(--color-cream)] ${serviceColors[service.color]}`}
 			>
 				<span class="eyebrow">{service.eyebrow}</span>
-				<span class="mt-6 font-heading text-2xl leading-tight font-black sm:text-3xl">
+				<h3 class="mt-6 font-heading text-2xl leading-tight font-black sm:text-3xl">
 					{service.primary.title}
-				</span>
+				</h3>
 				<ArrowUpRight
 					class="absolute top-5 right-5 h-6 w-6 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
 				/>

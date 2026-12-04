@@ -17,6 +17,7 @@ export default defineConfig({
 			adapter: adapter({ worker: false }),
 			extensions: ['.svelte', '.md'],
 			preprocess: [vitePreprocess()],
+			paths: { relative: false },
 			csp: {
 				mode: 'hash',
 				directives: {
@@ -41,8 +42,11 @@ export default defineConfig({
 		coverage: {
 			provider: 'v8',
 			include: [
+				'src/lib/booking.ts',
 				'src/lib/format.ts',
 				'src/lib/blog.ts',
+				'src/lib/services.ts',
+				'src/lib/siteMetaData.ts',
 				'src/routes/sitemap.xml/+server.ts',
 				'redirect/index.js'
 			],

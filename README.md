@@ -18,12 +18,18 @@ This repository holds the source code for my personal site: technology consultin
 1. Site metadata and the booking link live in `src/lib/siteMetaData.ts`
 1. `bookingUrl` points to the free Calendly intro link; `bookingServiceParam` (`a2`) prefills the Service Type question
 1. Blog posts live in `src/routes/blog/(posts)`
+1. `src/routes/404/+page.svelte` is prerendered to `404.html` for Cloudflare's `404-page` fallback
 
 ## Testing
 
 1. `npm test` runs the unit and integration tests
 1. `npm run test:coverage` runs the tests with coverage thresholds
 1. `npx playwright install chromium` then `npm run test:e2e` runs the browser smoke tests
+1. `npm run test:cloudflare` builds the site and runs runtime checks against `wrangler dev` (security headers, caching, the static 404 fallback and the sitemap)
+1. `npm run smoke:live -- https://ma.tthewjohnson.com` runs the same runtime checks against a deployed site
+1. `npm run verify` runs lint, type checks, unit tests and the Cloudflare runtime checks in one command
+
+All checks are run on demand; there is no hosted CI workflow.
 
 ## Deploying
 
@@ -31,6 +37,7 @@ This repository holds the source code for my personal site: technology consultin
 1. Run `npm run deploy` to build and deploy the static site to the `tthewjohnson` Worker
 1. Run `npm run deploy:redirect` to deploy the apex/`www` redirect Worker
 1. Run `npm run deploy:preview` to build and deploy the noindexed staging site to `https://preview.tthewjohnson.com`
+   - Run `npm run smoke:live -- https://ma.tthewjohnson.com` after deploying to verify headers, caching and the 404 fallback
    - Always deploy the main site with `npm run deploy`; it rebuilds first so Wrangler uses the current route configuration
    * The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account
    * `www` and apex redirects 301 to `ma.tthewjohnson.com`; the static site is served from `ma`

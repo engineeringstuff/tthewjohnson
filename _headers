@@ -6,3 +6,59 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: frame-ancestors 'none'
+
+# Cache known assets only. Wildcards would also match missing paths and cache 404s.
+/fonts/archivo/Archivo-Variable-latin-ext.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/archivo/Archivo-Variable-latin.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/atkinson-hyperlegible/WOFF2/Atkinson-Hyperlegible-Regular-102a.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/atkinson-hyperlegible/WOFF2/Atkinson-Hyperlegible-Italic-102a.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/atkinson-hyperlegible/WOFF2/Atkinson-Hyperlegible-Bold-102a.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/atkinson-hyperlegible/WOFF2/Atkinson-Hyperlegible-BoldItalic-102a.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/headshot.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/og.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon-16x16.png
+  Cache-Control: public, max-age=604800
+
+/favicon-32x32.png
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+/android-chrome-192x192.png
+  Cache-Control: public, max-age=604800
+
+/android-chrome-512x512.png
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+  Content-Type: application/xml; charset=utf-8

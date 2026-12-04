@@ -1,3 +1,5 @@
+import siteConfig from './siteConfig.json';
+
 export interface BlogPostMetadata {
 	title: string;
 	description: string;
@@ -23,7 +25,7 @@ const siteMetaData: SiteMetaData = {
 	author_image: '/headshot.jpg',
 	description:
 		'I help CEOs and CTOs decide what to build, what to fix and where AI can earn its keep.',
-	siteUrl: 'https://ma.tthewjohnson.com',
+	siteUrl: siteConfig.siteUrl,
 	image: '/og.jpg',
 	bookingUrl: 'https://calendly.com/tech-expert/intro',
 	bookingServiceParam: 'a2',
