@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -9,6 +10,9 @@ const wranglerConfig = `${root}/.svelte-kit/cloudflare/wrangler.json`;
 const port = Number(process.env.SMOKE_PORT ?? 8787);
 const suppliedUrl = process.argv.slice(2).find((arg) => /^https?:\/\//.test(arg));
 const base = (suppliedUrl ?? `http://127.0.0.1:${port}`).replace(/\/$/, '');
+const projects = JSON.parse(
+	await readFile(new URL('../src/lib/projects.json', import.meta.url), 'utf8')
+);
 
 let child;
 let logs = '';
@@ -90,9 +94,28 @@ async function checkSite() {
 	const image = await expectStatus('/headshot.jpg', 200);
 	expectHeaderMatch(image.response, '/headshot.jpg', 'cache-control', /max-age=604800/);
 
+	const projectsPage = await expectStatus('/projects', 200);
+	assert(
+		projectsPage.body.includes('<title>Projects | Matt Johnson</title>'),
+		'/projects: missing prerendered title'
+	);
+	const projectCards = (projectsPage.body.match(/<article/g) ?? []).length;
+	assert(
+		projectCards === projects.length,
+		`/projects: expected ${projects.length} cards, got ${projectCards}`
+	);
+	for (const project of projects) {
+		if (!project.image) {
+			continue;
+		}
+		const projectImage = await expectStatus(project.image, 200);
+		expectHeaderMatch(projectImage.response, project.image, 'cache-control', /max-age=3600/);
+	}
+
 	await expectUncachedNotFound('/missing.jpg');
 	await expectUncachedNotFound('/fonts/missing.woff2');
 	await expectUncachedNotFound('/missing.txt');
+	await expectUncachedNotFound('/images/projects/missing.webp');
 
 	const missingPath = '/nested/does-not-exist';
 	const missing = await expectStatus(missingPath, 404);

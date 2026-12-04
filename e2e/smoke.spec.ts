@@ -90,6 +90,19 @@ test('domain page leads with its primary service and shows selected work', async
 	);
 });
 
+test('projects page lists projects with images', async ({ page }) => {
+	const response = await page.goto('/projects');
+	expect(response?.status()).toBe(200);
+	await expect(page).toHaveTitle('Projects | Matt Johnson');
+	await expect(page.getByRole('link', { name: 'Projects' })).toBeVisible();
+	const cards = page.locator('article');
+	await expect(cards).toHaveCount(11);
+	await expect(cards.first().getByRole('heading', { level: 2 })).toHaveText('Mirrexa');
+	await expect(cards.first().getByRole('img')).toHaveAttribute('alt', 'Mirrexa homepage');
+	await expect(cards.last().getByRole('heading', { level: 2 })).toHaveText('HiFiFu');
+	await expect(cards.last().getByRole('img')).toHaveAttribute('alt', 'HiFiFu homepage');
+});
+
 test('unknown route returns 404', async ({ page }) => {
 	const response = await page.goto('/does-not-exist');
 	expect(response?.status()).toBe(404);

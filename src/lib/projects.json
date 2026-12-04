@@ -1,0 +1,109 @@
+[
+	{
+		"title": "Mirrexa",
+		"description": "A multi-agent software factory that builds web, desktop and mobile software. I architected and led the implementation of this platform.",
+		"highlights": [
+			"Early products generated ~$5M in annual revenue",
+			"Client operating costs fell 30% in a measured engagement",
+			"Three years of continuous development",
+			"Used daily to produce production software"
+		],
+		"link": "https://mirrexa.ai",
+		"status": "Active",
+		"image": "/images/projects/mirrexa.webp",
+		"imageAlt": "Mirrexa homepage"
+	},
+	{
+		"title": "DWP — Critical National Infrastructure",
+		"description": "A secure triple-A gateway that protects some of the UK's most valuable assets. I was the architect and engineer behind this core service that enables the DWP Integration Team.",
+		"highlights": [
+			"Program-level reporting credits the platform with £400M+ a year in avoided costs"
+		],
+		"link": "https://dwpdigital.blog.gov.uk/author/matt-johnson/",
+		"image": "/images/projects/dwp-critical-national-infrastructure.webp",
+		"imageAlt": "DWP Critical National Infrastructure page"
+	},
+	{
+		"title": "Gaston",
+		"description": "A multi-award-winning AI model to improve health outcomes based on genomics and epigenetic modelling. I created the first version of this and helped secure £350,000 of Google Cloud Startup Credits.",
+		"link": "https://gastonai.com/",
+		"image": "/images/projects/gaston.webp",
+		"imageAlt": "Gaston homepage"
+	},
+	{
+		"title": "Applied Language Solutions",
+		"description": "First employee at this multi-award-winning translation startup, where I architected and built all of the in-house systems for translation project management, sales and marketing. Acquired by Capita in a deal worth up to £67.5M.",
+		"link": "https://www.manchestereveningnews.co.uk/business/business-news/capita-group-acquires-applied-language-879075",
+		"status": "Acquired by Capita",
+		"image": "/images/projects/applied-language-solutions.webp",
+		"imageAlt": "Applied Language Solutions acquisition coverage"
+	},
+	{
+		"title": "Disclosure Scotland",
+		"description": "An award-winning UK Government identity verification platform. I was the lead architect responsible for the transformation from legacy in-house infrastructure to cloud infrastructure.",
+		"link": "https://www.mygov.scot/organisations/disclosure-scotland",
+		"image": "/images/projects/disclosure-scotland.webp",
+		"imageAlt": "Disclosure Scotland page"
+	},
+	{
+		"title": "UK Service Standard",
+		"description": "Contributed heavily to the 2017 revisions to the Service Standard, Technology Code of Practice and Service Assessment process.",
+		"link": "https://www.gov.uk/service-manual/service-standard",
+		"image": "/images/projects/uk-service-standard.webp",
+		"imageAlt": "UK Service Standard page"
+	},
+	{
+		"title": "Swarmfile",
+		"description": "An open-source, federated, peer-to-peer code forge and filesystem — a GitHub competitor in a box. I architected and led the implementation of this platform.",
+		"highlights": [
+			"Federated, peer-to-peer architecture",
+			"Code forge and filesystem in one stack"
+		],
+		"link": "https://swarmfile.com",
+		"repository": "https://swarmfile.com/public/swarmfile/swarmfile-server",
+		"status": "Open source",
+		"image": "/images/projects/swarmfile.webp",
+		"imageAlt": "Swarmfile homepage"
+	},
+	{
+		"title": "RexaBook",
+		"description": "An international booking platform built to compete with Booksy, Fresha and others. I architected and led the implementation of this platform.",
+		"link": "https://rexabook.com",
+		"image": "/images/projects/rexabook.webp",
+		"imageAlt": "RexaBook homepage"
+	},
+	{
+		"title": "OpenSSL-wasm",
+		"description": "An open-source, browser-based WebAssembly port of OpenSSL. This was a genuine side-project of mine to support the implementation of Mirrexa.",
+		"highlights": [
+			"Runs OpenSSL operations that WebCrypto cannot",
+			"Includes post-quantum cryptography support"
+		],
+		"link": "https://engineeringstuff.github.io/openssl-wasm/",
+		"repository": "https://github.com/engineeringstuff/openssl-wasm",
+		"tech": ["WebAssembly", "OpenSSL"],
+		"status": "Open source",
+		"image": "/images/projects/openssl-wasm.webp",
+		"imageAlt": "OpenSSL-wasm console"
+	},
+	{
+		"title": "Hack And Chat",
+		"description": "An open-source Hacker News client built for following conversations, not just reading them. A side-project for personal use to keep me up to date with technology news.",
+		"highlights": [
+			"Push notifications for replies to your comments",
+			"Topic subscriptions and follow-stories"
+		],
+		"link": "https://hackandchat.com",
+		"repository": "https://github.com/engineeringstuff/hackernewschat",
+		"status": "Open source",
+		"image": "/images/projects/hack-and-chat.webp",
+		"imageAlt": "Hack And Chat homepage"
+	},
+	{
+		"title": "HiFiFu",
+		"description": "An in-browser digital audio workstation for making music, collaborating with musicians and streaming events. A genuine side-project of mine, and a labour of love since a failed 2012 hackathon.",
+		"link": "https://hififu.com",
+		"image": "/images/projects/hififu.webp",
+		"imageAlt": "HiFiFu homepage"
+	}
+]

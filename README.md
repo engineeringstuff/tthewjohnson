@@ -18,6 +18,9 @@ This repository holds the source code for my personal site: technology consultin
 1. Site metadata and the booking link live in `src/lib/siteMetaData.ts`
 1. `bookingUrl` points to the free Calendly intro link; `bookingServiceParam` (`a2`) prefills the Service Type question
 1. Blog posts live in `src/routes/blog/(posts)`
+1. Projects live in `src/lib/projects.json` and render at `/projects`; the nav link and sitemap entry appear once the list is non-empty
+1. Project screenshots live in `static/images/projects/` and are referenced from `src/lib/projects.json`
+1. Run `npm run screenshots` to refresh them from the live project sites
 1. `src/routes/404/+page.svelte` is prerendered to `404.html` for Cloudflare's `404-page` fallback
 
 ## Testing
@@ -37,6 +40,10 @@ All checks are run on demand; there is no hosted CI workflow.
 1. Run `npm run deploy` to build and deploy the static site to the `tthewjohnson` Worker
 1. Run `npm run deploy:redirect` to deploy the apex/`www` redirect Worker
 1. Run `npm run deploy:preview` to build and deploy the noindexed staging site to `https://preview.tthewjohnson.com`
+1. Run `npm run deploy:with-screenshots` to refresh project screenshots and deploy in one step
+   - `npm run screenshots` refreshes them without deploying; it requires `npx playwright install chromium` and `cwebp` or ImageMagick
+   - Use `npm run screenshots -- --dry-run` to test captures without overwriting images, or `--only=openssl` to target one project
+   - Failed captures keep the existing image, and plain `npm run deploy` never touches third-party sites
    - Run `npm run smoke:live -- https://ma.tthewjohnson.com` after deploying to verify headers, caching and the 404 fallback
    - Always deploy the main site with `npm run deploy`; it rebuilds first so Wrangler uses the current route configuration
    * The Cloudflare account is pinned in `wrangler.toml` so a multi-account token cannot deploy to the wrong account

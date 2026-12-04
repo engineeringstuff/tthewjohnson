@@ -10,7 +10,7 @@
 		{ value: '25', label: 'years in technology' },
 		{ value: '819', label: 'engineers led at DWP, UK Government' },
 		{ value: '24+', label: 'UK government organizations advised' },
-		{ value: '£60M', label: 'translation company acquisition' }
+		{ value: '£67.5M', label: 'translation company acquisition (up to)' }
 	];
 
 	const roles = [
@@ -103,7 +103,7 @@
 			org: 'Pertemps, Travel Counsellors, Bullhorn, Applied Language Solutions (later Capita), Access 2',
 			points: [
 				'Architect at Pertemps, designing a real-time CV-to-job matching system using ML/AI.',
-				'Lead Engineer at Travel Counsellors and Applied Language Solutions (later Capita); early engineer at Applied Language Solutions, which was acquired by Capita for £60M.',
+				'Lead Engineer at Travel Counsellors and Applied Language Solutions (later Capita); early engineer at Applied Language Solutions, which was acquired by Capita in a deal worth up to £67.5M.',
 				'Technical Architect at Bullhorn, re-architecting a car-insurance engine; Senior Engineer at Anderson Ward Davies and Access 2.'
 			]
 		}
@@ -296,7 +296,8 @@
 		<p>
 			In 2001 I became a junior developer, prototyping a web-based SaaS product. A few years later I
 			joined Applied Language Solutions (later Capita) as an early engineer, eventually helping it
-			grow to an overseas office and a team of around 30. It was acquired by Capita for £60 million.
+			grow to an overseas office and a team of around 30. It was acquired by Capita in a deal worth
+			up to £67.5 million.
 		</p>
 		<p>
 			I then spent a decade in UK government technology: the UK Department for Work and Pensions

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getPosts } from '#lib/blog';
+import { projects } from '#lib/projects';
 import { serviceDomains } from '#lib/services';
 import siteMetaData from '#lib/siteMetaData';
 import { GET } from './+server';
@@ -16,6 +17,7 @@ describe('sitemap', () => {
 			'/blog',
 			'/about',
 			'/services',
+			...(projects.length > 0 ? ['/projects'] : []),
 			...serviceDomains.map(({ slug }) => `/services/${slug}`)
 		]) {
 			expect(xml).toContain(`<loc>${siteMetaData.siteUrl}${path}</loc>`);

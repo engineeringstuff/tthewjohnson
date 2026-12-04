@@ -32,6 +32,39 @@
 /og.jpg
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/images/projects/hack-and-chat.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/openssl-wasm.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/swarmfile.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/mirrexa.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/hififu.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/rexabook.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/dwp-critical-national-infrastructure.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/uk-service-standard.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/gaston.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/disclosure-scotland.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/projects/applied-language-solutions.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /favicon-16x16.png
   Cache-Control: public, max-age=604800
 

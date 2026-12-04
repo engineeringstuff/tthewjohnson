@@ -1,4 +1,5 @@
 import { getPosts } from '#lib/blog';
+import { projects } from '#lib/projects';
 import { serviceDomains } from '#lib/services';
 import siteMetaData from '#lib/siteMetaData';
 
@@ -14,6 +15,7 @@ export function GET() {
 		'/blog',
 		'/about',
 		'/services',
+		...(projects.length > 0 ? ['/projects'] : []),
 		...serviceDomains.map(({ slug }) => `/services/${slug}`)
 	].map((url) => ({
 		url

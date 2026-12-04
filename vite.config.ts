@@ -45,6 +45,7 @@ export default defineConfig({
 				'src/lib/booking.ts',
 				'src/lib/format.ts',
 				'src/lib/blog.ts',
+				'src/lib/projects.ts',
 				'src/lib/services.ts',
 				'src/lib/siteMetaData.ts',
 				'src/routes/sitemap.xml/+server.ts',

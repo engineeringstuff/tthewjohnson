@@ -82,6 +82,13 @@
 					Blog
 				</a>
 				<a
+					href={resolve('/projects')}
+					aria-current={isActive('/projects') ? 'page' : undefined}
+					class={navClass('/projects')}
+				>
+					Projects
+				</a>
+				<a
 					href={siteMetaData.bookingUrl}
 					target="_blank"
 					rel="noreferrer"

@@ -496,7 +496,7 @@ export const serviceDomains: ServiceDomain[] = [
 				challenge:
 					'A translation company needed its first engineering capability and a series of new products.',
 				work: 'As an early engineer I built project-management and sales systems, an ML-powered proofreading product, a gig-working platform, payment and telephony integrations, and opened an overseas office; the team grew to around 30.',
-				outcome: 'Applied Language Solutions was acquired by Capita for £60M.'
+				outcome: 'Applied Language Solutions was acquired by Capita in a deal worth up to £67.5M.'
 			}
 		]
 	}
